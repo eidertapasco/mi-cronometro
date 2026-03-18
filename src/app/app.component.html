@@ -1,0 +1,63 @@
+<main class="pagina">
+
+  <!-- ENCABEZADO con el título del ejercicio -->
+  <header class="encabezado">
+    <h1 class="titulo-principal">TRABAJO CON OBSERVABLE FRÍO</h1>
+    <p class="subtitulo">Patrón de Diseño Observer — <code>new Observable&lt;&gt;</code></p>
+  </header>
+
+  <!-- TARJETA del cronómetro -->
+  <section class="tarjeta">
+
+    <h2 class="titulo-tarjeta">Mi cronómetro observable</h2>
+
+    <!-- 
+      DISPLAY del tiempo
+      {{ formatearTiempo() }} llama a nuestra función y muestra el resultado.
+      Angular re-ejecuta esto automáticamente cada vez que 'segundos' cambia.
+      
+      [class.activo]="corriendo" → agrega la clase CSS 'activo' si corriendo=true
+    -->
+    <div class="display" [class.activo]="corriendo">
+      <span class="tiempo">{{ formatearTiempo() }}</span>
+      <span class="segundos-raw">{{ segundos }} seg</span>
+    </div>
+
+    <!-- INDICADOR de estado -->
+    <div class="estado">
+      <span class="punto" [class.verde]="corriendo" [class.rojo]="!corriendo"></span>
+      <span>{{ corriendo ? 'Corriendo...' : 'Detenido' }}</span>
+    </div>
+
+    <!-- BOTONES -->
+    <div class="botones">
+      <button 
+        class="btn btn-empezar" 
+        (click)="empezar()" 
+        [disabled]="corriendo">
+        ▶ Empezar
+      </button>
+
+      <button
+        class="btn btn-pausar"
+        (click)="pausar()"
+        [disabled]="!corriendo">
+        ⏸ Pausar
+      </button>
+
+      <button 
+        class="btn btn-reiniciar" 
+        (click)="reiniciar()">
+        ↺ Reiniciar
+      </button>
+    </div>
+
+  </section>
+
+  <!-- PIE con explicación del patrón -->
+  <footer class="pie">
+    <p>Cronómetro desplegado con <strong>Observable Frío</strong></p>
+    <p class="nota">El Observable solo emite cuando hay un suscriptor activo</p>
+  </footer>
+
+</main>

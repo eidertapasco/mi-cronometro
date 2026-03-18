@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap');
+
+/* ── RESET y base ── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── PÁGINA completa ── */
+.pagina {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  font-family: 'Inter', sans-serif;
+  color: white;
+}
+
+/* ── ENCABEZADO ── */
+.encabezado {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.titulo-principal {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #a78bfa;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 0 0 20px rgba(167, 139, 250, 0.5);
+}
+
+.subtitulo {
+  margin-top: 0.5rem;
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.subtitulo code {
+  background: rgba(167, 139, 250, 0.15);
+  color: #a78bfa;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.85rem;
+}
+
+/* ── TARJETA ── */
+.tarjeta {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(167, 139, 250, 0.3);
+  border-radius: 24px;
+  padding: 2.5rem 3rem;
+  text-align: center;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.4),
+    0 0 80px rgba(167, 139, 250, 0.1);
+}
+
+.titulo-tarjeta {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-bottom: 2rem;
+  letter-spacing: 1px;
+}
+
+/* ── DISPLAY del tiempo ── */
+.display {
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid rgba(167, 139, 250, 0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+/* 
+  📌 Cuando corriendo=true, Angular agrega la clase 'activo'
+  automáticamente gracias a [class.activo]="corriendo" en el HTML.
+  Esto cambia el borde y el brillo del display.
+*/
+.display.activo {
+  border-color: rgba(167, 139, 250, 0.8);
+  box-shadow: 0 0 30px rgba(167, 139, 250, 0.3);
+}
+
+.tiempo {
+  display: block;
+  font-family: 'Orbitron', monospace;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: #a78bfa;
+  letter-spacing: 4px;
+  /* 
+    📌 text-shadow múltiple crea el efecto "glow" (brillo neón)
+    Capas de sombra con blur progresivo.
+  */
+  text-shadow: 
+    0 0 10px rgba(167, 139, 250, 0.8),
+    0 0 30px rgba(167, 139, 250, 0.5),
+    0 0 60px rgba(167, 139, 250, 0.2);
+}
+
+.segundos-raw {
+  display: block;
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-top: 0.5rem;
+  font-family: 'Orbitron', monospace;
+}
+
+/* ── INDICADOR de estado ── */
+.estado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-bottom: 2rem;
+}
+
+.punto {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+/* 
+  📌 De nuevo, Angular aplica .verde o .rojo dinámicamente
+  según el valor de 'corriendo' 
+*/
+.punto.verde {
+  background: #4ade80;
+  box-shadow: 0 0 10px #4ade80;
+  /* 
+    animation: pulso 1s infinite → aplica la animación 'pulso'
+    que definimos abajo con @keyframes
+  */
+  animation: pulso 1s infinite;
+}
+
+.punto.rojo {
+  background: #f87171;
+  box-shadow: 0 0 6px #f87171;
+}
+
+/* 📌 @keyframes define una animación CSS. 
+   'pulso' hace que el punto verde "respire" (opacidad 1 → 0.3 → 1) */
+@keyframes pulso {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ── BOTONES ── */
+.botones {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.btn {
+  padding: 0.75rem 1.8rem;
+  border: none;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.btn-empezar {
+  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+  color: white;
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+}
+
+.btn-empezar:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(124, 58, 237, 0.6);
+}
+
+/* 
+  📌 :disabled es una pseudo-clase CSS que aplica cuando
+  el atributo [disabled] está activo (cuando corriendo=true)
+*/
+.btn-empezar:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-pausar {
+  background: linear-gradient(135deg, #b45309, #f59e0b);
+  color: white;
+  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+}
+
+.btn-pausar:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(245, 158, 11, 0.6);
+}
+
+.btn-pausar:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-reiniciar {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.btn-reiniciar:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+/* ── PIE ── */
+.pie {
+  margin-top: 2rem;
+  text-align: center;
+  color: #475569;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.pie strong {
+  color: #a78bfa;
+}
+
+.nota {
+  font-size: 0.75rem;
+  margin-top: 0.3rem;
+  font-style: italic;
+}
